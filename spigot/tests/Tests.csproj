@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net48</TargetFramework><LangVersion>latest</LangVersion><PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>SpigotTests</AssemblyName><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="..\src\InternetMeter.cs;..\src\SpeedMonitor.cs;..\src\Settings.cs;..\src\Compat.cs"/></ItemGroup>
+</Project>

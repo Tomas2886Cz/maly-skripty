@@ -1,0 +1,95 @@
+<Window x:Class="Spigot.Panel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:Spigot"
+        Title="Spigot" Width="372" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13" Foreground="{x:Static s:Theme.Ink}">
+  <Window.Resources>
+    <Style x:Key="Focus"><Setter Property="Control.Template"><Setter.Value><ControlTemplate>
+      <Rectangle RadiusX="7" RadiusY="7" Stroke="{x:Static s:Theme.Ink}" StrokeThickness="2" Margin="-3"/>
+    </ControlTemplate></Setter.Value></Setter></Style>
+    <Style x:Key="Segment" TargetType="RadioButton">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Foreground" Value="{x:Static s:Theme.Soft}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Border x:Name="B" CornerRadius="5" Padding="11,5" Background="Transparent"><ContentPresenter HorizontalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{x:Static s:Theme.Ink}"/></Trigger>
+          <Trigger Property="IsChecked" Value="True">
+            <Setter TargetName="B" Property="Background" Value="{x:Static s:Theme.Lifted}"/>
+            <Setter Property="Foreground" Value="{x:Static s:Theme.Ink}"/>
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Switch" TargetType="CheckBox">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+        <DockPanel Background="Transparent">
+          <Border x:Name="Track" DockPanel.Dock="Right" Width="38" Height="20" CornerRadius="10" Background="{x:Static s:Theme.Raised}" BorderBrush="{x:Static s:Theme.Soft}" BorderThickness="1">
+            <Ellipse x:Name="Knob" Width="12" Height="12" Fill="{x:Static s:Theme.Soft}" HorizontalAlignment="Left" Margin="3,0,0,0">
+              <Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform>
+            </Ellipse>
+          </Border>
+          <ContentPresenter VerticalAlignment="Center"/>
+        </DockPanel>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsChecked" Value="True">
+            <Setter TargetName="Track" Property="Background" Value="{x:Static s:Theme.DownBrush}"/>
+            <Setter TargetName="Track" Property="BorderBrush" Value="{x:Static s:Theme.DownBrush}"/>
+            <Setter TargetName="Knob" Property="Fill" Value="White"/>
+            <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Knob" Storyboard.TargetProperty="RenderTransform.X" To="18" Duration="0:0:0.12"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+            <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Knob" Storyboard.TargetProperty="RenderTransform.X" To="0" Duration="0:0:0.12"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+          </Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Track" Property="Opacity" Value="0.4"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Quiet" TargetType="Button">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Foreground" Value="{x:Static s:Theme.Soft}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="B" CornerRadius="6" Padding="11,6" Background="Transparent"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True">
+          <Setter TargetName="B" Property="Background" Value="{x:Static s:Theme.Raised}"/>
+          <Setter Property="Foreground" Value="{x:Static s:Theme.Ink}"/>
+        </Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <Grid x:Name="Root" Margin="16,8,16,20">
+    <Grid.RenderTransform><TranslateTransform x:Name="Slide"/></Grid.RenderTransform>
+    <Border CornerRadius="10" Background="{x:Static s:Theme.Surface}"><Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="4" Direction="270" Opacity="0.45"/></Border.Effect></Border>
+    <Border CornerRadius="10" BorderBrush="{x:Static s:Theme.Edge}" BorderThickness="1" Background="{x:Static s:Theme.Surface}" Padding="20,18,20,14">
+      <StackPanel>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <StackPanel>
+            <StackPanel Orientation="Horizontal"><s:ArrowIcon Down="True"/><TextBlock Text="Download" Foreground="{x:Static s:Theme.Soft}" Margin="6,0,0,0"/></StackPanel>
+            <TextBlock Margin="0,2,0,0"><Run x:Name="DownNumber" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="32" FontWeight="SemiBold"/><Run x:Name="DownUnit" Foreground="{x:Static s:Theme.Soft}"/></TextBlock>
+          </StackPanel>
+          <StackPanel Grid.Column="1">
+            <StackPanel Orientation="Horizontal"><s:ArrowIcon/><TextBlock Text="Upload" Foreground="{x:Static s:Theme.Soft}" Margin="6,0,0,0"/></StackPanel>
+            <TextBlock Margin="0,2,0,0"><Run x:Name="UpNumber" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="32" FontWeight="SemiBold"/><Run x:Name="UpUnit" Foreground="{x:Static s:Theme.Soft}"/></TextBlock>
+          </StackPanel>
+        </Grid>
+        <s:SpeedGraph x:Name="Graph" Height="140" Margin="0,14,0,16" AutomationProperties.Name="Speeds over the last minute"/>
+        <CheckBox x:Name="Internet" Style="{StaticResource Switch}" Foreground="{x:Static s:Theme.Ink}" Margin="0,0,0,12" AutomationProperties.Name="Internet only">
+          <StackPanel>
+            <TextBlock Text="Internet only"/>
+            <TextBlock x:Name="InternetHint" Text="Leaves out traffic inside your home network" FontSize="12" Foreground="{x:Static s:Theme.Soft}" Margin="0,1,0,0"/>
+          </StackPanel>
+        </CheckBox>
+        <CheckBox x:Name="Startup" Style="{StaticResource Switch}" Content="Start with Windows" Foreground="{x:Static s:Theme.Ink}" Margin="0,0,0,14"/>
+        <DockPanel>
+          <Button x:Name="Quit" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="Quit" HorizontalAlignment="Right" Margin="0,0,-11,0"/>
+          <Border CornerRadius="7" Background="{x:Static s:Theme.Raised}" Padding="2" HorizontalAlignment="Left">
+            <StackPanel Orientation="Horizontal">
+              <RadioButton x:Name="Bits" Style="{StaticResource Segment}" Content="Mbps"/>
+              <RadioButton x:Name="Bytes" Style="{StaticResource Segment}" Content="MB/s"/>
+            </StackPanel>
+          </Border>
+        </DockPanel>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>
